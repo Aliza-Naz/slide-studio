@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Studio — Premium Presentation Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060a;
+  --bg2:#0d0d14;
+  --bg3:#111119;
+  --fg:#f5f2eb;
+  --fg2:rgba(245,242,235,0.5);
+  --fg3:rgba(245,242,235,0.18);
+  --neon:#b8ff57;
+  --neon2:rgba(184,255,87,0.12);
+  --neon3:rgba(184,255,87,0.06);
+  --border:rgba(245,242,235,0.07);
+  --border2:rgba(184,255,87,0.18);
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(184,255,87,0.3);border-radius:2px}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 72px;height:76px;
+  background:rgba(6,6,10,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;font-size:22px;
+  letter-spacing:0.04em;
+  color:var(--fg);text-decoration:none;
+}
+.logo em{font-style:italic;color:var(--neon)}
+nav ul{list-style:none;display:flex;gap:40px;align-items:center}
+nav a{
+  text-decoration:none;color:var(--fg2);
+  font-size:13px;font-weight:400;letter-spacing:0.06em;
+  text-transform:uppercase;transition:color 0.2s;
+}
+nav a:hover{color:var(--fg)}
+.nav-btn{
+  padding:10px 24px;
+  border:1px solid var(--neon);
+  background:transparent;color:var(--neon);
+  border-radius:2px;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+}
+.nav-btn:hover{background:var(--neon);color:#06060a}
+
+/* HERO */
+.hero{
+  min-height:calc(100vh - 76px);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:80px;
+  padding:100px 72px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;
+  top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(184,255,87,0.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  bottom:-100px;left:-100px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(184,255,87,0.03) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:1}
+.hero-status{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--fg2);margin-bottom:40px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--neon);
+  box-shadow:0 0 8px var(--neon);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--neon)}50%{opacity:0.4;box-shadow:0 0 3px var(--neon)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,5.5vw,80px);
+  font-weight:400;
+  line-height:1.0;
+  letter-spacing:-0.01em;
+  margin-bottom:28px;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--neon);
+}
+.hero-sub{
+  font-size:16px;font-weight:300;
+  color:var(--fg2);line-height:1.75;
+  max-width:420px;margin-bottom:48px;
+}
+.hero-btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-neon{
+  padding:15px 32px;
+  background:var(--neon);color:#06060a;
+  border:none;border-radius:2px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+}
+.btn-neon:hover{background:#ceff7a;transform:translateY(-2px)}
+.btn-ghost{
+  padding:15px 32px;
+  background:transparent;color:var(--fg);
+  border:1px solid var(--border);border-radius:2px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+}
+.btn-ghost:hover{border-color:var(--fg3);transform:translateY(-2px)}
+.hero-nums{
+  display:flex;gap:48px;
+  margin-top:64px;padding-top:48px;
+  border-top:1px solid var(--border);
+}
+.num-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:400;
+  letter-spacing:-0.02em;color:var(--fg);
+}
+.num-val sup{font-size:20px;color:var(--neon);vertical-align:super}
+.num-label{font-size:12px;font-weight:300;color:var(--fg2);letter-spacing:0.06em;margin-top:4px;text-transform:uppercase}
+
+/* HERO MOCKUP */
+.hero-right{position:relative;z-index:1}
+.slide-preview{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  position:relative;
+}
+.slide-preview::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--neon) 50%,transparent 100%);
+  opacity:0.5;
+}
+.slide-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg3);
+}
+.slide-dot{width:10px;height:10px;border-radius:50%}
+.slide-body{padding:32px 28px;display:flex;flex-direction:column;gap:20px}
+.mock-slide{
+  border-radius:8px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+  cursor:default;
+}
+.mock-slide:hover{transform:translateY(-3px);border-color:var(--border2)}
+.mock-slide-inner{
+  padding:24px 22px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:120px;position:relative;
+}
+.mock-a{background:linear-gradient(135deg,#0c1a04,#1a3308)}
+.mock-b{background:linear-gradient(135deg,#08080f,#14143a)}
+.mock-tag{
+  font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--neon);margin-bottom:6px;font-weight:400;
+}
+.mock-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;color:var(--fg);
+}
+.mock-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mock-stat{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:6px;padding:16px 14px;
+}
+.mock-stat-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:400;color:var(--neon);letter-spacing:-0.02em;
+}
+.mock-stat-label{font-size:10px;color:var(--fg2);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px}
+
+/* MARQUEE */
+.marquee-wrap{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:16px 0;background:var(--bg2);overflow:hidden;
+}
+.marquee-track{display:flex;gap:0;animation:marquee 28s linear infinite;width:max-content}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.m-item{
+  display:flex;align-items:center;gap:0;
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--fg2);font-weight:400;white-space:nowrap;padding:0 40px;
+}
+.m-sep{color:var(--neon);margin:0;font-size:8px}
+
+/* SECTIONS */
+.section{padding:120px 72px}
+.alt-bg{background:var(--bg2)}
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--neon);font-weight:400;margin-bottom:20px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--neon);display:block}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,4vw,60px);font-weight:400;
+  letter-spacing:-0.01em;line-height:1.05;
+}
+.sec-sub{color:var(--fg2);font-size:15px;font-weight:300;line-height:1.75;max-width:480px;margin-top:16px}
+
+/* SERVICES */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+  margin-top:64px;
+}
+.svc{
+  background:var(--bg2);padding:44px 36px;
+  transition:background 0.3s;position:relative;overflow:hidden;cursor:default;
+}
+.svc::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:var(--neon);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.svc:hover{background:#0f0f17}
+.svc:hover::after{transform:scaleX(1)}
+.svc-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;color:var(--fg3);
+  letter-spacing:0.06em;margin-bottom:32px;
+}
+.svc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:400;
+  letter-spacing:-0.01em;margin-bottom:14px;
+}
+.svc-desc{color:var(--fg2);font-size:14px;line-height:1.75;font-weight:300;margin-bottom:28px}
+.svc-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  padding:4px 12px;
+  border:1px solid var(--border);border-radius:2px;
+  font-size:11px;letter-spacing:0.06em;color:var(--fg2);font-weight:400;
+  text-transform:uppercase;
+}
+
+/* PROCESS */
+.process-rows{margin-top:64px}
+.prow{
+  display:grid;grid-template-columns:64px 1fr 300px;
+  align-items:center;gap:48px;
+  padding:40px 0;
+  border-bottom:1px solid var(--border);
+  cursor:default;transition:padding-left 0.3s ease;
+}
+.prow:first-child{border-top:1px solid var(--border)}
+.prow:hover{padding-left:20px}
+.prow-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;
+  color:var(--fg3);letter-spacing:-0.03em;
+  transition:color 0.3s;
+}
+.prow:hover .prow-n{color:var(--neon)}
+.prow-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:400;letter-spacing:-0.01em;
+}
+.prow-desc{color:var(--fg2);font-size:13px;line-height:1.75;font-weight:300}
+
+/* WORK */
+.work-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:14px;margin-top:64px;
+}
+.wcard{
+  border-radius:var(--r);overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.wcard:first-child{grid-row:span 2}
+.wcard-inner{
+  width:100%;height:100%;min-height:260px;
+  display:flex;align-items:flex-end;padding:32px;
+  position:relative;transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.wcard:first-child .wcard-inner{min-height:540px}
+.wcard:hover .wcard-inner{transform:scale(1.02)}
+.wa{background:linear-gradient(160deg,#050f02,#0d2904,#163d06)}
+.wb{background:linear-gradient(160deg,#05050f,#0d0d26,#141452)}
+.wc{background:linear-gradient(160deg,#0f0803,#261a08,#3d2a0a)}
+.wover{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,10,0.85) 0%,transparent 55%)}
+.winfo{position:relative;z-index:1}
+.wcat{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--neon);margin-bottom:8px;font-weight:400}
+.wname{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:400;letter-spacing:-0.01em;
+}
+.warr{
+  position:absolute;top:24px;right:24px;z-index:1;
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(245,242,235,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--fg);
+  opacity:0;transform:translateY(6px);
+  transition:opacity 0.3s,transform 0.3s;
+}
+.wcard:hover .warr{opacity:1;transform:translateY(0)}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+.tcard{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:40px 34px;
+  transition:border-color 0.3s;
+}
+.tcard:hover{border-color:var(--border2)}
+.tstars{color:var(--neon);font-size:13px;letter-spacing:3px;margin-bottom:22px}
+.tquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:400;font-style:italic;
+  line-height:1.75;color:rgba(245,242,235,0.85);
+  margin-bottom:32px;
+}
+.tauthor{display:flex;align-items:center;gap:14px}
+.tav{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:500;flex-shrink:0;
+}
+.tname{font-size:14px;font-weight:400;letter-spacing:0.02em}
+.trole{font-size:12px;color:var(--fg2);font-weight:300;margin-top:2px}
+
+/* PRICING */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px;align-items:start}
+.pcard{
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:40px 34px;transition:all 0.3s;
+  background:var(--bg);
+}
+.pcard:hover{transform:translateY(-4px)}
+.pcard.feat{
+  background:var(--fg);color:#06060a;
+  border-color:var(--fg);
+}
+.pfeat-label{
+  display:inline-block;margin-bottom:20px;
+  padding:5px 14px;background:var(--neon);color:#06060a;
+  font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  border-radius:2px;
+}
+.ptier{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--fg2);font-weight:400;margin-bottom:20px;
+}
+.pcard.feat .ptier{color:rgba(6,6,10,0.45)}
+.pamount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:56px;font-weight:300;letter-spacing:-0.03em;line-height:1;
+  margin-bottom:6px;
+}
+.pper{font-size:14px;color:var(--fg2);font-weight:300;margin-bottom:16px}
+.pcard.feat .pper{color:rgba(6,6,10,0.45)}
+.pdesc{font-size:14px;color:var(--fg2);font-weight:300;line-height:1.65;margin-bottom:28px}
+.pcard.feat .pdesc{color:rgba(6,6,10,0.5)}
+.pdiv{height:1px;background:var(--border);margin-bottom:24px}
+.pcard.feat .pdiv{background:rgba(6,6,10,0.1)}
+.pfeats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.pfeat{font-size:14px;font-weight:300;display:flex;align-items:flex-start;gap:10px}
+.pfeat::before{content:'—';color:var(--neon);flex-shrink:0;font-weight:400}
+.pcard.feat .pfeat{color:rgba(6,6,10,0.7)}
+.pcard.feat .pfeat::before{color:#06060a}
+.pbtn-inv{
+  width:100%;padding:14px;border-radius:2px;
+  background:var(--fg);color:#06060a;
+  border:none;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s;
+}
+.pbtn-inv:hover{background:#e8e5de}
+.pbtn-dark{
+  width:100%;padding:14px;border-radius:2px;
+  background:#06060a;color:var(--fg);
+  border:1px solid rgba(6,6,10,0.15);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+}
+.pbtn-dark:hover{background:#111}
+.pbtn-ghost{
+  width:100%;padding:14px;border-radius:2px;
+  background:transparent;color:var(--fg);
+  border:1px solid var(--border);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:border-color 0.2s;
+}
+.pbtn-ghost:hover{border-color:rgba(245,242,235,0.25)}
+
+/* FAQ */
+.faq-wrap{max-width:780px;margin-top:64px}
+.fitem{border-bottom:1px solid var(--border)}
+.fq{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:24px;padding:28px 0;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:400;letter-spacing:-0.01em;
+  transition:color 0.2s;user-select:none;
+}
+.fq:hover{color:var(--neon)}
+.ficon{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--fg2);font-family:'DM Sans',sans-serif;
+  flex-shrink:0;transition:transform 0.35s,border-color 0.25s,color 0.25s;
+}
+.fitem.open .ficon{transform:rotate(45deg);border-color:var(--neon);color:var(--neon)}
+.fa{overflow:hidden;max-height:0;transition:max-height 0.4s ease,padding 0.3s}
+.fitem.open .fa{max-height:240px;padding-bottom:28px}
+.fa p{color:var(--fg2);font-size:15px;font-weight:300;line-height:1.8}
+
+/* CTA BAND */
+.cta-band{
+  margin:0 72px 120px;
+  border:1px solid var(--border);border-radius:var(--r);
+  background:var(--bg2);overflow:hidden;
+  position:relative;
+}
+.cta-band::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),transparent);
+  opacity:0.6;
+}
+.cta-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:60px;padding:72px;
+}
+.cta-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--neon);margin-bottom:16px;font-weight:400}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,3.5vw,50px);font-weight:400;
+  letter-spacing:-0.02em;line-height:1.1;margin-bottom:14px;
+}
+.cta-sub{color:var(--fg2);font-size:15px;font-weight:300;line-height:1.7}
+.cta-form{display:flex;flex-direction:column;gap:12px}
+.cinput{
+  padding:15px 22px;
+  background:rgba(245,242,235,0.04);
+  border:1px solid var(--border);border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;
+  color:var(--fg);outline:none;transition:border-color 0.25s;
+}
+.cinput::placeholder{color:var(--fg3)}
+.cinput:focus{border-color:rgba(184,255,87,0.35)}
+.ctrust{display:flex;flex-wrap:wrap;gap:20px;margin-top:10px}
+.cbadge{font-size:11px;color:var(--fg2);font-weight:300;display:flex;align-items:center;gap:6px;letter-spacing:0.04em}
+.cbadge::before{content:'✓';color:var(--neon);font-size:10px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:64px 72px 40px}
+.ftop{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.fbrand-desc{color:var(--fg2);font-size:14px;font-weight:300;line-height:1.7;margin-top:14px;max-width:220px}
+.fcol h5{font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:var(--fg3);margin-bottom:22px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.fcol a{text-decoration:none;color:var(--fg2);font-size:13px;font-weight:300;transition:color 0.2s}
+.fcol a:hover{color:var(--fg)}
+.fbot{
+  border-top:1px solid var(--border);padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.fcopy{font-size:12px;color:var(--fg3);font-weight:300;letter-spacing:0.04em}
+.fsocials{display:flex;gap:10px}
+.fsoc{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--fg2);cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;text-decoration:none;
+}
+.fsoc:hover{border-color:var(--border2);color:var(--neon)}
+
+@media(max-width:960px){
+  nav{padding:0 24px}
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:60px 24px 48px;gap:40px}
+  .hero-right{display:none}
+  .section{padding:80px 24px}
+  .services-grid{grid-template-columns:1fr}
+  .prow{grid-template-columns:48px 1fr;gap:24px}
+  .prow-desc{display:none}
+  .work-grid{grid-template-columns:1fr}
+  .wcard:first-child{grid-row:auto}
+  .tgrid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .cta-band{margin:0 24px 80px}
+  .cta-inner{grid-template-columns:1fr;padding:48px 32px;gap:40px}
+  .ftop{grid-template-columns:1fr 1fr}
+  footer{padding:48px 24px 32px}
+}
+</style>
+
+<nav>
+  <a href="#" class="logo">Slide<em>Studio</em></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-btn">Book a Call</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-left">
+    <div class="hero-status"><span class="status-dot"></span>Available for new projects</div>
+    <h1>Presentations that<br>close <em>deals</em> &<br>command rooms</h1>
+    <p class="hero-sub">Premium PowerPoint and pitch deck design for founders, executives, and agencies who need slides that don't just look good — they perform.</p>
+    <div class="hero-btns">
+      <button class="btn-neon">Get a Free Quote →</button>
+      <button class="btn-ghost">View Decks</button>
+    </div>
+    <div class="hero-nums">
+      <div>
+        <div class="num-val">200<sup>+</sup></div>
+        <div class="num-label">Decks Delivered</div>
+      </div>
+      <div>
+        <div class="num-val">50<sup>+</sup></div>
+        <div class="num-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="num-val">5<sup>yr</sup></div>
+        <div class="num-label">Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="slide-preview">
+      <div class="slide-bar">
+        <div class="slide-dot" style="background:#ff5f56"></div>
+        <div class="slide-dot" style="background:#ffbd2e"></div>
+        <div class="slide-dot" style="background:#27c93f"></div>
+      </div>
+      <div class="slide-body">
+        <div class="mock-slide mock-a">
+          <div class="mock-slide-inner">
+            <div class="mock-tag">Series A Pitch Deck</div>
+            <div class="mock-title">Apex Capital — Investor Presentation 2026</div>
+          </div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-stat">
+            <div class="mock-stat-val">$4.2M</div>
+            <div class="mock-stat-label">Funding Raised</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-val">3×</div>
+            <div class="mock-stat-label">Revenue Growth</div>
+          </div>
+        </div>
+        <div class="mock-slide mock-b">
+          <div class="mock-slide-inner">
+            <div class="mock-tag">Corporate Deck</div>
+            <div class="mock-title">NovaCorp — Annual Strategy Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-item">Pitch Decks <span class="m-sep">✦</span></span>
+    <span class="m-item">Investor Presentations <span class="m-sep">✦</span></span>
+    <span class="m-item">Sales Decks <span class="m-sep">✦</span></span>
+    <span class="m-item">Corporate Reports <span class="m-sep">✦</span></span>
+    <span class="m-item">Board Presentations <span class="m-sep">✦</span></span>
+    <span class="m-item">Training Materials <span class="m-sep">✦</span></span>
+    <span class="m-item">Conference Keynotes <span class="m-sep">✦</span></span>
+    <span class="m-item">Pitch Decks <span class="m-sep">✦</span></span>
+    <span class="m-item">Investor Presentations <span class="m-sep">✦</span></span>
+    <span class="m-item">Sales Decks <span class="m-sep">✦</span></span>
+    <span class="m-item">Corporate Reports <span class="m-sep">✦</span></span>
+    <span class="m-item">Board Presentations <span class="m-sep">✦</span></span>
+    <span class="m-item">Training Materials <span class="m-sep">✦</span></span>
+    <span class="m-item">Conference Keynotes <span class="m-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section alt-bg" id="services">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">What I do</div>
+      <h2 class="sec-title">Every deck,<br>built to win</h2>
+    </div>
+    <p class="sec-sub">From early-stage fundraising to Fortune 500 boardrooms — presentations crafted to make your message land.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-title">Pitch Decks</div>
+      <p class="svc-desc">Investor-ready decks that tell a compelling story — from problem slide to ask. Designed to get you to the next meeting.</p>
+      <div class="svc-pills"><span class="pill">Seed</span><span class="pill">Series A/B</span><span class="pill">VC Ready</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-title">Sales Presentations</div>
+      <p class="svc-desc">Decks that close. Tailored to your sales motion — discovery, proposal, or enterprise RFP. Every slide moves the deal forward.</p>
+      <div class="svc-pills"><span class="pill">B2B</span><span class="pill">Enterprise</span><span class="pill">Proposals</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-title">Corporate Reports</div>
+      <p class="svc-desc">Annual reports, board updates, and strategy decks that make complex data clear and leadership look credible.</p>
+      <div class="svc-pills"><span class="pill">Board Decks</span><span class="pill">Annual Reports</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-title">Conference Keynotes</div>
+      <p class="svc-desc">Stage-ready slides with visual impact. Designed for large screens and live audiences — not Zoom thumbnails.</p>
+      <div class="svc-pills"><span class="pill">Keynote</span><span class="pill">TEDx</span><span class="pill">Events</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-title">Template Systems</div>
+      <p class="svc-desc">A branded master template your team can actually use — consistent layouts, editable styles, no design skills required.</p>
+      <div class="svc-pills"><span class="pill">PowerPoint</span><span class="pill">Google Slides</span><span class="pill">Keynote</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-title">Deck Redesigns</div>
+      <p class="svc-desc">Have the content, hate the slides? I take your existing deck and turn it into something you're proud to present.</p>
+      <div class="svc-pills"><span class="pill">Refresh</span><span class="pill">Rebuild</span><span class="pill">Fast Turnaround</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div>
+    <div class="eyebrow">How I work</div>
+    <h2 class="sec-title">Simple, clear,<br>no surprises</h2>
+  </div>
+  <div class="process-rows">
+    <div class="prow">
+      <div class="prow-n">01</div>
+      <div class="prow-name">Discovery Call</div>
+      <p class="prow-desc">We spend 30 minutes understanding your goal, audience, and deadline. No brief forms — just a real conversation about what success looks like.</p>
+    </div>
+    <div class="prow">
+      <div class="prow-n">02</div>
+      <div class="prow-name">Structure & Story</div>
+      <p class="prow-desc">Before any design, we nail the narrative. Slide-by-slide outline, flow, and key messages — so the deck tells a story, not just facts.</p>
+    </div>
+    <div class="prow">
+      <div class="prow-n">03</div>
+      <div class="prow-name">Design & Refine</div>
+      <p class="prow-desc">I design, you review. Clear feedback rounds with no back-and-forth confusion. Most decks are finalized within 2 rounds.</p>
+    </div>
+    <div class="prow">
+      <div class="prow-n">04</div>
+      <div class="prow-name">Deliver & Support</div>
+      <p class="prow-desc">Editable PowerPoint, PDF export, and a quick walkthrough so you can present with full confidence. Post-delivery support included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section alt-bg" id="work">
+  <div>
+    <div class="eyebrow">Selected work</div>
+    <h2 class="sec-title">Decks that<br>made an impact</h2>
+  </div>
+  <div class="work-grid">
+    <div class="wcard">
+      <div class="wcard-inner wa">
+        <div class="wover"></div>
+        <div class="winfo">
+          <div class="wcat">Series A Pitch Deck</div>
+          <div class="wname">Apex Capital — Raised $4.2M</div>
+        </div>
+        <div class="warr">↗</div>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-inner wb">
+        <div class="wover"></div>
+        <div class="winfo">
+          <div class="wcat">Corporate Strategy Deck</div>
+          <div class="wname">NovaCorp — Board Presentation</div>
+        </div>
+        <div class="warr">↗</div>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-inner wc">
+        <div class="wover"></div>
+        <div class="winfo">
+          <div class="wcat">Conference Keynote</div>
+          <div class="wname">TechSummit 2025 — 2,000 Attendees</div>
+        </div>
+        <div class="warr">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div>
+    <div class="eyebrow">Client words</div>
+    <h2 class="sec-title">What clients say<br>after we deliver</h2>
+  </div>
+  <div class="tgrid">
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <p class="tquote">"We walked into our Series A pitch with a deck that made investors lean forward. Closed $4.2M. Worth every penny — honestly a bargain for what we got."</p>
+      <div class="tauthor">
+        <div class="tav" style="background:rgba(184,255,87,0.08);color:var(--neon)">AK</div>
+        <div><div class="tname">Adam Khalil</div><div class="trole">Founder, Apex Capital</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <p class="tquote">"Our board used to dread the quarterly update. Now they actually read it. The redesign was strategic, not just cosmetic — that's the difference."</p>
+      <div class="tauthor">
+        <div class="tav" style="background:rgba(160,142,255,0.1);color:#a08eff">SR</div>
+        <div><div class="tname">Sarah Reeves</div><div class="trole">CFO, NovaCorp</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <p class="tquote">"Fast turnaround, premium output, zero drama. Gave me a 48-hour deadline and delivered something I was genuinely proud to put on a 20-foot screen."</p>
+      <div class="tauthor">
+        <div class="tav" style="background:rgba(255,200,87,0.1);color:#ffc857">JM</div>
+        <div><div class="tname">James Mwangi</div><div class="trole">Speaker, TechSummit</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section alt-bg" id="pricing">
+  <div>
+    <div class="eyebrow">Investment</div>
+    <h2 class="sec-title">Clear pricing,<br>clear value</h2>
+  </div>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="ptier">Starter</div>
+      <div class="pamount">$499</div>
+      <div class="pper">per deck</div>
+      <p class="pdesc">For solo founders and small teams who need a clean, professional deck without the agency price tag.</p>
+      <div class="pdiv"></div>
+      <ul class="pfeats">
+        <li class="pfeat">Up to 15 slides</li>
+        <li class="pfeat">Custom design from scratch</li>
+        <li class="pfeat">2 revision rounds</li>
+        <li class="pfeat">Editable PowerPoint file</li>
+        <li class="pfeat">PDF export included</li>
+      </ul>
+      <button class="pbtn-ghost">Get Started</button>
+    </div>
+    <div class="pcard feat">
+      <div class="pfeat-label">Most Popular</div>
+      <div class="ptier">Professional</div>
+      <div class="pamount">$999</div>
+      <div class="pper">per deck</div>
+      <p class="pdesc">For serious founders and executives who need a deck that closes deals and commands the room.</p>
+      <div class="pdiv"></div>
+      <ul class="pfeats">
+        <li class="pfeat">Up to 30 slides</li>
+        <li class="pfeat">Story structure consultation</li>
+        <li class="pfeat">Custom icons & data visuals</li>
+        <li class="pfeat">3 revision rounds</li>
+        <li class="pfeat">Editable PPT + Google Slides</li>
+        <li class="pfeat">Priority 5-day delivery</li>
+      </ul>
+      <button class="pbtn-dark">Choose Professional →</button>
+    </div>
+    <div class="pcard">
+      <div class="ptier">Premium</div>
+      <div class="pamount">Custom</div>
+      <div class="pper">let's talk</div>
+      <p class="pdesc">For agencies, enterprises, and high-stakes pitches where only the best will do.</p>
+      <div class="pdiv"></div>
+      <ul class="pfeats">
+        <li class="pfeat">Unlimited slides</li>
+        <li class="pfeat">Full narrative strategy</li>
+        <li class="pfeat">Custom motion & animations</li>
+        <li class="pfeat">Template system included</li>
+        <li class="pfeat">Unlimited revisions</li>
+        <li class="pfeat">Dedicated support</li>
+      </ul>
+      <button class="pbtn-ghost">Let's Talk →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div>
+    <div class="eyebrow">FAQ</div>
+    <h2 class="sec-title">Questions,<br>answered honestly</h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="fitem open">
+      <div class="fq" onclick="toggleFaq(this)">How long does a deck take to complete? <span class="ficon">+</span></div>
+      <div class="fa"><p>Standard decks (up to 20 slides) are delivered in 4–6 business days. Rush delivery in 48 hours is available for an additional fee. You'll get a firm delivery date before any payment is made.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">What do you need from me to get started? <span class="ficon">+</span></div>
+      <div class="fa"><p>Your content (bullet points, rough slides, or a document), your brand guidelines or logo if you have them, and a brief on the purpose and audience. No existing design is needed — I can start from scratch.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">Can I edit the slides myself after delivery? <span class="ficon">+</span></div>
+      <div class="fa"><p>Yes, always. You receive a fully editable PowerPoint file. Every element — text, colors, shapes, charts — is unlocked and organized so you or your team can update it anytime without needing design skills.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">Do you offer revisions if I'm not happy? <span class="ficon">+</span></div>
+      <div class="fa"><p>Every package includes structured revision rounds. I provide clear feedback forms so nothing gets lost in email chains. If the final result doesn't match the agreed brief, I'll make it right — no argument.</p></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">Do you work with international clients? <span class="ficon">+</span></div>
+      <div class="fa"><p>Yes — 100% remote. I've worked with clients across Europe, North America, the Middle East, and Asia. Communication is async-friendly via email or WhatsApp, and I accommodate different time zones for calls.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div>
+      <div class="cta-label">Ready to begin?</div>
+      <h2 class="cta-title">Let's build a deck<br>worth presenting</h2>
+      <p class="cta-sub">Drop your details and I'll reach out within 24 hours for a free consultation — no commitment, no pitch, just a real conversation.</p>
+    </div>
+    <div>
+      <div class="cta-form">
+        <input type="text" class="cinput" placeholder="Your name">
+        <input type="email" class="cinput" placeholder="Email address">
+        <input type="text" class="cinput" placeholder="Tell me about your project">
+        <button class="btn-neon">Send Message →</button>
+      </div>
+      <div class="ctrust">
+        <span class="cbadge">Free 30-min call</span>
+        <span class="cbadge">Reply within 24h</span>
+        <span class="cbadge">No obligation</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <a href="#" class="logo">Slide<em>Studio</em></a>
+      <p class="fbrand-desc">Premium presentation design for the people who understand that how you say it matters as much as what you say.</p>
+    </div>
+    <div class="fcol">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Pitch Decks</a></li>
+        <li><a href="#">Sales Presentations</a></li>
+        <li><a href="#">Corporate Reports</a></li>
+        <li><a href="#">Keynote Decks</a></li>
+        <li><a href="#">Template Systems</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Process</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">hello@slidestudio.co</a></li>
+        <li><a href="#">Book a Call</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Behance</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span class="fcopy">© 2026 SlideStudio. All rights reserved.</span>
+    <div class="fsocials">
+      <a href="#" class="fsoc">in</a>
+      <a href="#" class="fsoc">be</a>
+      <a href="#" class="fsoc">tw</a>
+      <a href="#" class="fsoc">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.fitem').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
